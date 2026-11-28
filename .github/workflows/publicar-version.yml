@@ -1,0 +1,46 @@
+name: Publicar archivos de una versión
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Etiqueta SENDA, por ejemplo a.0.0.5.beta
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  agregar-archivos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.version }}
+      - name: Verificar y publicar
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ inputs.version }}
+          PRIVATE_CHANNEL: ${{ github.event.repository.private }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^a\.[0-9]+\.[0-9]+\.[0-9]+\.beta$ ]]
+          if [[ "$PRIVATE_CHANNEL" = true ]]; then
+            folder=distribucion
+            notes="docs/versiones/$VERSION.md"
+            assets=( "$folder"/SENDA-*-"$VERSION".apk "$folder/SHA256SUMS.txt" "$notes" "docs/versiones/$VERSION.pdf" )
+          else
+            folder="versiones/$VERSION"
+            notes="$folder/README.md"
+            assets=( "$folder"/SENDA-*-"$VERSION".apk "$folder/SHA256SUMS.txt" "$folder/ficha-tecnica.pdf"
+                     qr/SENDA-carteles-QR.pdf qr/qr-usuario.png qr/qr-negocio.png )
+          fi
+          (cd "$folder" && sha256sum --check SHA256SUMS.txt)
+          for file in "${assets[@]}"; do test -s "$file"; done
+          if ! gh release view "$VERSION" >/dev/null 2>&1; then
+            gh release create "$VERSION" --verify-tag --draft --title "SENDA $VERSION" --notes-file "$notes"
+          fi
+          gh release upload "$VERSION" --clobber "${assets[@]}"
+          gh release edit "$VERSION" --draft=false --latest
