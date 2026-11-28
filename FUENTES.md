@@ -1,5 +1,7 @@
 # Fuentes y créditos
 
+- **Directorio comercial de a.0.0.6.beta**. La base de referencias deriva de OpenStreetMap, © colaboradores de OpenStreetMap, ODbL 1.0. Extracto Geofabrik Argentina del 27/11/2026 a las 21:21 UTC. La exportación selecciona nodos y vías con nombre dentro de los límites regionales. Para edificios se usa una posición aproximada derivada de la geometría. La localidad se toma de la dirección etiquetada o de la localidad cercana del mapa. Una referencia puede cambiar, cerrarse o tener otro acceso. [Licencia](https://www.openstreetmap.org/copyright) · [Extracto Geofabrik Argentina](https://download.geofabrik.de/south-america/argentina.html)
+
 - **Cartografía regional de la a.0.0.5.beta**. © colaboradores de OpenStreetMap, [ODbL 1.0](https://www.openstreetmap.org/copyright). Instantánea más antigua de los recortes usados: 28 de noviembre de 2026 a las 18:45 UTC. El paquete abarca la región entre −32.35 y −31.30 de latitud y −65.35 y −64.75 de longitud. El detalle varía según el relevamiento de la fuente. Sigue disponible la imagen satelital del corredor piloto.
 - **Asistencia y consulta meteorológica**. La app enlaza servicios públicos de información. [SMN Alertas](https://www.smn.gob.ar/alertas) · [APRHI](https://www.aprhi.gob.ar/) · [Teléfonos de emergencia](https://cordoba.gob.ar/contacto/)
 

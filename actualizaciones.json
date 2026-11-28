@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "channel": "beta",
-  "latest": "a.0.0.5.beta",
+  "latest": "a.0.0.6.beta",
   "versions": [
     {
       "version": "a.0.0.1.beta",
@@ -96,6 +96,29 @@
         }
       },
       "summary": "Mapa offline ampliado a Traslasierra, Radar serrano, altímetro, GPX individual, comentarios y piloto de negocios y grupos por Wi-Fi."
+    },
+    {
+      "version": "a.0.0.6.beta",
+      "versionCode": 7,
+      "minSdk": 23,
+      "published": "2026-11-28",
+      "editions": {
+        "usuario": {
+          "packageId": "ar.creativerevveal.senda",
+          "filename": "SENDA-usuario-a.0.0.6.beta.apk",
+          "size": 3976282,
+          "sha256": "75ee88f743645489cc335a15eb39a28e02fca0244539871e067ebcedfc7e7642",
+          "url": "https://raw.githubusercontent.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/main/versiones/a.0.0.6.beta/SENDA-usuario-a.0.0.6.beta.apk"
+        },
+        "negocio": {
+          "packageId": "ar.creativerevveal.senda.business",
+          "filename": "SENDA-negocio-a.0.0.6.beta.apk",
+          "size": 7914264,
+          "sha256": "305a4bb01818c586a6a04bbc04d499391d6d6d7020567f96e37dca9d24e7ec06",
+          "url": "https://raw.githubusercontent.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/main/versiones/a.0.0.6.beta/SENDA-negocio-a.0.0.6.beta.apk"
+        }
+      },
+      "summary": "Rediseño Android, botones separados, mapa con capas corregidas, ficha con navegación y directorio offline de 1.564 referencias de OpenStreetMap."
     }
   ]
 }
