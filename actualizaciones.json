@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "channel": "beta",
+  "latest": "a.0.0.5.beta",
+  "versions": [
+    {
+      "version": "a.0.0.1.beta",
+      "versionCode": 2,
+      "minSdk": 23,
+      "published": "2026-11-27",
+      "editions": {
+        "usuario": {
+          "packageId": "ar.creativerevveal.senda",
+          "filename": "SENDA-usuario-a.0.0.1.beta.apk",
+          "size": 689810,
+          "sha256": "ba07a7f80e7f82dfc30fd065abb36459ed5e6d47f3f2860613e2ecf51f472cfb",
+          "url": "https://raw.githubusercontent.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/main/versiones/a.0.0.1.beta/SENDA-usuario-a.0.0.1.beta.apk"
+        }
+      },
+      "summary": "Consultá la ficha técnica de la versión."
+    },
+    {
+      "version": "a.0.0.2.beta",
+      "versionCode": 3,
+      "minSdk": 23,
+      "published": "2026-11-27",
+      "editions": {
+        "usuario": {
+          "packageId": "ar.creativerevveal.senda",
+          "filename": "SENDA-usuario-a.0.0.2.beta.apk",
+          "size": 837778,
+          "sha256": "15cc84ff5136b7da40f356449af3cb68632c1c1006fbaa7e58618317166ea444",
+          "url": "https://raw.githubusercontent.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/main/versiones/a.0.0.2.beta/SENDA-usuario-a.0.0.2.beta.apk"
+        }
+      },
+      "summary": "Consultá la ficha técnica de la versión."
+    },
+    {
+      "version": "a.0.0.3.beta",
+      "versionCode": 4,
+      "minSdk": 23,
+      "published": "2026-11-27",
+      "editions": {
+        "usuario": {
+          "packageId": "ar.creativerevveal.senda",
+          "filename": "SENDA-usuario-a.0.0.3.beta.apk",
+          "size": 1227510,
+          "sha256": "30b9593507f8ff4ff239c1a7203c6a7a3055555722823e3a4b06ddc2bb9082c9",
+          "url": "https://raw.githubusercontent.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/main/versiones/a.0.0.3.beta/SENDA-usuario-a.0.0.3.beta.apk"
+        }
+      },
+      "summary": "Consultá la ficha técnica de la versión."
+    },
+    {
+      "version": "a.0.0.4.beta",
+      "versionCode": 5,
+      "minSdk": 23,
+      "published": "2026-11-27",
+      "editions": {
+        "usuario": {
+          "packageId": "ar.creativerevveal.senda",
+          "filename": "SENDA-usuario-a.0.0.4.beta.apk",
+          "size": 1736803,
+          "sha256": "16ec16a754eadfb49232c8f28fde7b35d68021172aab973415c5fbfc1352ed6c",
+          "url": "https://raw.githubusercontent.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/main/versiones/a.0.0.4.beta/SENDA-usuario-a.0.0.4.beta.apk"
+        },
+        "negocio": {
+          "packageId": "ar.creativerevveal.senda.business",
+          "filename": "SENDA-negocio-a.0.0.4.beta.apk",
+          "size": 3841022,
+          "sha256": "2fb2583f78767a8154dfa4a62384e706a6e9cbbf521b8f4c85131ec25689026d",
+          "url": "https://raw.githubusercontent.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/main/versiones/a.0.0.4.beta/SENDA-negocio-a.0.0.4.beta.apk"
+        }
+      },
+      "summary": "Edición Negocio con ficha y entrada en el mapa. Navegación a pie offline, satélite, vista aérea, pines por proximidad, importación GeoJSON y actualizaciones dentro de SENDA."
+    },
+    {
+      "version": "a.0.0.5.beta",
+      "versionCode": 6,
+      "minSdk": 23,
+      "published": "2026-11-28",
+      "editions": {
+        "usuario": {
+          "packageId": "ar.creativerevveal.senda",
+          "filename": "SENDA-usuario-a.0.0.5.beta.apk",
+          "size": 3924579,
+          "sha256": "1c4e445a0d5ddc353bd251af776679d6575085328f07ffd8952b3a085b345907",
+          "url": "https://raw.githubusercontent.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/main/versiones/a.0.0.5.beta/SENDA-usuario-a.0.0.5.beta.apk"
+        },
+        "negocio": {
+          "packageId": "ar.creativerevveal.senda.business",
+          "filename": "SENDA-negocio-a.0.0.5.beta.apk",
+          "size": 7810666,
+          "sha256": "902f1ba095fba86463ba5a3a064edfe235a86df27d980936deb19869c94060ed",
+          "url": "https://raw.githubusercontent.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/main/versiones/a.0.0.5.beta/SENDA-negocio-a.0.0.5.beta.apk"
+        }
+      },
+      "summary": "Mapa offline ampliado a Traslasierra, Radar serrano, altímetro, GPX individual, comentarios y piloto de negocios y grupos por Wi-Fi."
+    }
+  ]
+}
