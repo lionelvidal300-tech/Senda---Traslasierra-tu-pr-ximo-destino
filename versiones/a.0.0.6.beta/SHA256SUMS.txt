@@ -1,2 +1,0 @@
-75ee88f743645489cc335a15eb39a28e02fca0244539871e067ebcedfc7e7642  SENDA-usuario-a.0.0.6.beta.apk
-305a4bb01818c586a6a04bbc04d499391d6d6d7020567f96e37dca9d24e7ec06  SENDA-negocio-a.0.0.6.beta.apk
