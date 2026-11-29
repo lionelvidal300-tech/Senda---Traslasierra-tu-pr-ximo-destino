@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "channel": "beta",
-  "latest": "a.0.0.8.beta",
+  "latest": "a.1.0.0.beta",
   "versions": [
     {
       "version": "a.0.0.1.beta",
@@ -165,6 +165,22 @@
         }
       },
       "summary": "Mapa offline ampliado de Traslasierra, rutas a pie, bici, auto y moto, paradas, tiempo y alertas en SENDA."
+    },
+    {
+      "version": "a.1.0.0.beta",
+      "versionCode": 10,
+      "minSdk": 23,
+      "published": "2026-11-28",
+      "editions": {
+        "usuario": {
+          "packageId": "ar.creativerevveal.senda",
+          "filename": "SENDA-usuario-a.1.0.0.beta.apk",
+          "size": 4026894,
+          "sha256": "35606d96c50c1ecb01a6589fbdbb76c7515447402db0aaf4e2cb5c0759fc4c5d",
+          "url": "https://raw.githubusercontent.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/main/versiones/a.1.0.0.beta/SENDA-usuario-a.1.0.0.beta.apk"
+        }
+      },
+      "summary": "Un instalador con cuatro modos. Atlas mundial offline y calles por Wi-Fi, chat Bluetooth, Mi viaje y lectura local."
     }
   ]
 }

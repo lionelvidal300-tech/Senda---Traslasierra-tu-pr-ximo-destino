@@ -1,5 +1,8 @@
 # Fuentes y créditos
 
+- **Atlas mundial a.1.0.0.beta**. Polígonos de 242 países y territorios simplificados de Natural Earth 1:50 m, de dominio público. La cartografía representa límites de facto de su fuente. La app solo solicita imágenes del área visible por Wi-Fi cuando se activa la capa mundial de calles. © colaboradores de OpenStreetMap, ODbL. [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/) · [OpenStreetMap](https://www.openstreetmap.org/copyright) · [Política de teselas](https://operations.osmfoundation.org/policies/tiles/)
+
+
 - **Mapa y directorio a.0.0.8.beta**. OpenStreetMap, © colaboradores, ODbL 1.0. Extracto Geofabrik Argentina del 27/11/2026 a las 21:21 UTC y rótulos complementarios de la versión anterior del 28/11/2026 a las 18:45 UTC. La cobertura usa los límites OSM de San Alberto, San Javier, Pocho y Minas. Los nombres y accesos se muestran según la fuente. [Licencia](https://www.openstreetmap.org/copyright) · [Geofabrik](https://download.geofabrik.de/south-america/argentina.html)
 - **Pronóstico y alertas a.0.0.8.beta**. El pronóstico por coordenadas proviene de Open-Meteo. Los textos y áreas de avisos provienen de los boletines CAP del Servicio Meteorológico Nacional (CC BY 4.0). SENDA distribuye un recorte regional con fecha de consulta y estado de completitud. [Open-Meteo](https://open-meteo.com/) · [Boletines SMN](https://ssl.smn.gob.ar/CAP/AR.php)
 
