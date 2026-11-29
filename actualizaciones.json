@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "channel": "beta",
-  "latest": "a.0.0.6.beta",
+  "latest": "a.0.0.7.beta",
   "versions": [
     {
       "version": "a.0.0.1.beta",
@@ -119,6 +119,29 @@
         }
       },
       "summary": "Rediseño Android, botones separados, mapa con capas corregidas, ficha con navegación y directorio offline de 1.564 referencias de OpenStreetMap."
+    },
+    {
+      "version": "a.0.0.7.beta",
+      "versionCode": 8,
+      "minSdk": 23,
+      "published": "2026-11-29",
+      "editions": {
+        "usuario": {
+          "packageId": "ar.creativerevveal.senda",
+          "filename": "SENDA-usuario-a.0.0.7.beta.apk",
+          "size": 3983244,
+          "sha256": "253d45e86dcd8c8b421f8b90d0d7a0bfd13608a0259a6df38caf40ee18e1560b",
+          "url": "https://raw.githubusercontent.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/main/versiones/a.0.0.7.beta/SENDA-usuario-a.0.0.7.beta.apk"
+        },
+        "negocio": {
+          "packageId": "ar.creativerevveal.senda.business",
+          "filename": "SENDA-negocio-a.0.0.7.beta.apk",
+          "size": 7928014,
+          "sha256": "2c7a218eb704d6fecce81de133a1c9f13a5b69f923a3b1f505323f48efbe0834",
+          "url": "https://raw.githubusercontent.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/main/versiones/a.0.0.7.beta/SENDA-negocio-a.0.0.7.beta.apk"
+        }
+      },
+      "summary": "Recuperación de respaldos de Campo, pausas de GPS y segmentos GPX, reintentos comerciales y verificación al instalar."
     }
   ]
 }
