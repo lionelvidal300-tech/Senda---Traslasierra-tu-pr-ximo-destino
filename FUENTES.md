@@ -1,5 +1,9 @@
 # Fuentes y créditos
 
+- **Mapa y directorio a.0.0.8.beta**. OpenStreetMap, © colaboradores, ODbL 1.0. Extracto Geofabrik Argentina del 27/11/2026 a las 21:21 UTC y rótulos complementarios de la versión anterior del 28/11/2026 a las 18:45 UTC. La cobertura usa los límites OSM de San Alberto, San Javier, Pocho y Minas. Los nombres y accesos se muestran según la fuente. [Licencia](https://www.openstreetmap.org/copyright) · [Geofabrik](https://download.geofabrik.de/south-america/argentina.html)
+- **Pronóstico y alertas a.0.0.8.beta**. El pronóstico por coordenadas proviene de Open-Meteo. Los textos y áreas de avisos provienen de los boletines CAP del Servicio Meteorológico Nacional (CC BY 4.0). SENDA distribuye un recorte regional con fecha de consulta y estado de completitud. [Open-Meteo](https://open-meteo.com/) · [Boletines SMN](https://ssl.smn.gob.ar/CAP/AR.php)
+
+
 - **Directorio comercial de a.0.0.6.beta**. La base de referencias deriva de OpenStreetMap, © colaboradores de OpenStreetMap, ODbL 1.0. Extracto Geofabrik Argentina del 27/11/2026 a las 21:21 UTC. La exportación selecciona nodos y vías con nombre dentro de los límites regionales. Para edificios se usa una posición aproximada derivada de la geometría. La localidad se toma de la dirección etiquetada o de la localidad cercana del mapa. Una referencia puede cambiar, cerrarse o tener otro acceso. [Licencia](https://www.openstreetmap.org/copyright) · [Extracto Geofabrik Argentina](https://download.geofabrik.de/south-america/argentina.html)
 
 - **Cartografía regional de la a.0.0.5.beta**. © colaboradores de OpenStreetMap, [ODbL 1.0](https://www.openstreetmap.org/copyright). Instantánea más antigua de los recortes usados: 28 de noviembre de 2026 a las 18:45 UTC. El paquete abarca la región entre −32.35 y −31.30 de latitud y −65.35 y −64.75 de longitud. El detalle varía según el relevamiento de la fuente. Sigue disponible la imagen satelital del corredor piloto.

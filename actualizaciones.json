@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "channel": "beta",
-  "latest": "a.0.0.7.beta",
+  "latest": "a.0.0.8.beta",
   "versions": [
     {
       "version": "a.0.0.1.beta",
@@ -142,6 +142,29 @@
         }
       },
       "summary": "Recuperación de respaldos de Campo, pausas de GPS y segmentos GPX, reintentos comerciales y verificación al instalar."
+    },
+    {
+      "version": "a.0.0.8.beta",
+      "versionCode": 9,
+      "minSdk": 23,
+      "published": "2026-11-28",
+      "editions": {
+        "usuario": {
+          "packageId": "ar.creativerevveal.senda",
+          "filename": "SENDA-usuario-a.0.0.8.beta.apk",
+          "size": 3818069,
+          "sha256": "7668de0e59247fbeb404252c5c66663c30715485c689a2b40c1dac8f57b4f6f4",
+          "url": "https://raw.githubusercontent.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/main/versiones/a.0.0.8.beta/SENDA-usuario-a.0.0.8.beta.apk"
+        },
+        "negocio": {
+          "packageId": "ar.creativerevveal.senda.business",
+          "filename": "SENDA-negocio-a.0.0.8.beta.apk",
+          "size": 7597921,
+          "sha256": "2e9fa022e2bf063496c5b8a52467ca4f23924443b281e6954e8bb5419639fa48",
+          "url": "https://raw.githubusercontent.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/main/versiones/a.0.0.8.beta/SENDA-negocio-a.0.0.8.beta.apk"
+        }
+      },
+      "summary": "Mapa offline ampliado de Traslasierra, rutas a pie, bici, auto y moto, paradas, tiempo y alertas en SENDA."
     }
   ]
 }
