@@ -1,0 +1,40 @@
+name: Publicar archivos de SENDA
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Etiqueta del release, por ejemplo 0.7-beta
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: senda-release-${{ inputs.version }}
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Validar etiqueta
+        run: '[[ "$VERSION" =~ ^[0-9]+\.[0-9]+(-beta)?$ ]]'
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/distribucion/${{ inputs.version }}
+          persist-credentials: false
+      - name: Verificar archivos y adjuntarlos al borrador
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh release view "$VERSION" --json isDraft --jq .isDraft)" = true
+          sha256sum --check --strict SHA256SUMS.txt
+          for file in SENDA-"$VERSION".apk; do test -s "$file"; done
+          shopt -s nullglob
+          gh release upload "$VERSION" SENDA-"$VERSION".apk *.zip *.gz SHA256SUMS.txt
