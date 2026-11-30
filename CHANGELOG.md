@@ -10,6 +10,4 @@
 
 ## Etapa anterior
 
-Las versiones identificadas como `a.` corresponden a la etapa anterior del proyecto.
-
-[Historial de releases](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases)
+Las publicaciones de las versiones identificadas como `a.` fueron retiradas de la sección de descargas.

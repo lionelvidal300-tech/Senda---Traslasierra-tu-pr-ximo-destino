@@ -2,7 +2,7 @@
 
 SENDA reúne lugares, calles, senderos y ríos del valle de Traslasierra, Córdoba. La versión actual de la etapa reiniciada es **0.7 (beta)** para Android 6 o posterior.
 
-[Descargar APK 0.7](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases/download/0.7-beta/SENDA-0.7-beta.apk) · [Ver la publicación y los datos](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases/tag/0.7-beta)
+[Descargar APK 0.7](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases/download/0.7-beta/SENDA-0.7-beta.apk) · [Última versión y archivos de datos](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases/latest)
 
 | Recurso | Ubicación |
 | --- | --- |
@@ -13,7 +13,6 @@ SENDA reúne lugares, calles, senderos y ríos del valle de Traslasierra, Córdo
 | Base vectorial de 0.7 | [Geometrías y grafo](docs/cartografia/datos/) |
 | Mapas offline y avisos | [Catálogo e índices](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/tree/mapas-offline) |
 | Aportes de caminos | [Asuntos abiertos](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/issues?q=is%3Aissue+is%3Aopen+label%3Asenda-aporte) · [Flujo de revisión](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/actions/workflows/senda-aportes.yml) |
-| Publicaciones de la etapa anterior | [Historial de releases](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases) |
 
 ## Datos y licencias
 

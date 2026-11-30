@@ -2,7 +2,7 @@
 
 ## 0.7 (beta) · Android
 
-La versión se instala en Android 6 o posterior. Si tenés **0.6 (beta)** de la etapa reiniciada, podés instalar esta APK encima. Las APK `a.0.0.x.beta` y `a.1.0.0.beta` pertenecen al historial anterior.
+La versión se instala en Android 6 o posterior. Si tenés **0.6 (beta)** de la etapa reiniciada, podés instalar esta APK encima. Las APK de la etapa anterior fueron retiradas de Releases.
 
 [APK 0.7](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases/download/0.7-beta/SENDA-0.7-beta.apk) · [Suma SHA-256](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases/download/0.7-beta/SHA256SUMS.txt) · [Notas de la versión](../docs/versiones/0.7.md)
 
