@@ -1,5 +1,14 @@
 # Cambios de SENDA
 
+## 0.8.2 (beta) · 30 de noviembre de 2026
+
+- Las descargas verifican que los archivos sigan guardados. La pantalla muestra «Descarga por completar» si falta algo y explica cuándo todavía no hay paquetes para actualizar.
+- El S.O.S. automático conserva los intentos mientras Android confirma que la radio móvil está fuera de servicio. Los reintentos se espacian a partir de los envíos efectivos.
+- Apariencia ofrece tema automático según el teléfono o navegador, Claro y Oscuro. El filtro cálido local permite elegir Desactivado, Siempre activo o Automático de 20:00 a 07:00.
+- En la vista web se mejoran el contraste de las pantallas oscuras, la distribución de los botones en la ficha y el aviso de origen simulado en las indicaciones.
+
+[Ficha técnica](docs/versiones/0.8.2.md)
+
 ## 0.8.1 (beta) · 30 de noviembre de 2026
 
 - Unifica el diseño de iconos en Android y en la vista previa, y ofrece ajustes de calidad y contraste en la vista web.

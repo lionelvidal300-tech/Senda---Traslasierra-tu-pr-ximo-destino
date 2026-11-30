@@ -1,13 +1,13 @@
 # SENDA · Guía de Traslasierra
 
-SENDA reúne lugares, calles, senderos y ríos del valle de Traslasierra, Córdoba. La versión actual de la etapa reiniciada es **0.8.1 (beta)** para Android 6 o posterior.
+SENDA reúne lugares, calles, senderos y ríos del valle de Traslasierra, Córdoba. La versión actual de la etapa reiniciada es **0.8.2 (beta)** para Android 6 o posterior.
 
-[Descargar APK 0.8.1](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases/download/0.8.1-beta/SENDA-0.8.1-beta.apk) · [Última versión y archivos de datos](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases/latest)
+[Descargar APK 0.8.2](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases/download/0.8.2-beta/SENDA-0.8.2-beta.apk) · [Última versión y archivos de datos](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases/latest)
 
 | Recurso | Ubicación |
 | --- | --- |
 | Instalación, descargas y verificación | [Descargas](descargas/) |
-| Cambios y pruebas | [Registro de cambios](CHANGELOG.md) · [Ficha técnica 0.8.1](docs/versiones/0.8.1.md) |
+| Cambios y pruebas | [Registro de cambios](CHANGELOG.md) · [Ficha técnica 0.8.2](docs/versiones/0.8.2.md) |
 | Capturas públicas | [Imágenes](imagenes/) |
 | Auditoría vial por identificador OSM | [Resumen](docs/cartografia/0.8/resumen-0.8.json) · [Registro de tramos](docs/cartografia/0.8/tramos-0.8.csv.gz) |
 | Base vectorial de la serie 0.8 | [Geometrías y grafo](docs/cartografia/0.8/) |
