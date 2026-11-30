@@ -8,7 +8,7 @@ import json
 import math
 import urllib.request
 
-from PIL import Image,ImageDraw,ImageEnhance
+from PIL import Image,ImageDraw,ImageEnhance,ImageFont
 
 root=Path(__file__).resolve().parent.parent
 file=root/'manifest.json'
@@ -65,9 +65,9 @@ def paint(key):
     width,height=art.size
     def project(p):return ((p['lon']-w)*width/(e-w),(n-p['lat'])*height/(n-s))
     groups={mode:[] for mode in [*road_order,'stream','river','water']}
-    for e in sorted(data,key=lambda i:i['id']):
-        tag=e.get('tags',{})
-        line=e.get('geometry',[])
+    for feature in sorted(data,key=lambda item:item['id']):
+        tag=feature.get('tags',{})
+        line=feature.get('geometry',[])
         mode=tag.get('highway',tag.get('waterway',tag.get('natural')))
         if mode in groups and len(line)>=2 and all(p and 'lat' in p for p in line):
             groups[mode].append([project(p) for p in line])
@@ -83,6 +83,18 @@ def paint(key):
             for path in groups[mode]:
                 draw.line(path,fill='#dcc898',width=width_px+2,joint='curve')
                 draw.line(path,fill=color,width=width_px,joint='curve')
+        existing=[]
+        font=ImageFont.load_default(size=20 if key in ('region','valley') else 23)
+        for town in towns:
+            if not within_rectangle(town,zone['bounds']): continue
+            x,y=project(town)
+            label_width=draw.textlength(town['name'],font=font)
+            rect=(x,y-12,x+label_width+9,y+14)
+            if rect[0]<12 or rect[2]>im.width-8 or rect[1]<8 or rect[3]>im.height-8: continue
+            if any(rect[0]<b[2]+10 and rect[2]>b[0]-10 and rect[1]<b[3]+6 and rect[3]>b[1]-6 for b in existing): continue
+            existing.append(rect)
+            draw.ellipse((x-4,y-4,x+4,y+4),fill='#1a563e')
+            draw.text((x+8,y),town['name'],font=font,anchor='lm',fill='#184630',stroke_width=2,stroke_fill='#fffce8')
         sink=BytesIO()
         im.save(sink,'WEBP',quality=89,method=5)
         rasters[style]=(sink.getvalue(),im)
