@@ -16,6 +16,7 @@ on:
 permissions:
   contents: write
   issues: write
+  id-token: write
 concurrency:
   group: senda-aportes
 jobs:
@@ -27,7 +28,6 @@ jobs:
       - name: Importar o revisar aportes
         env:
           GH_TOKEN: ${{ github.token }}
-          SENDA_MAP_QUEUE: ${{ secrets.SENDA_MAP_QUEUE }}
           ISSUE_NUMBER: ${{ inputs.issue }}
           DECISION: ${{ inputs.decision }}
         run: python3 tools/senda_aportes.py

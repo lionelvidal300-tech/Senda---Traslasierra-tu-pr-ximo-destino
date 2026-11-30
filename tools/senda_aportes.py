@@ -59,7 +59,10 @@ def reviewed(issue, decision):
 
 
 def import_reports():
-    key=os.environ['SENDA_MAP_QUEUE']
+    oidc=Request(os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']+'&audience=senda-map-review',
+                 headers={'Authorization':'Bearer '+os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']})
+    with urlopen(oidc,timeout=15) as signed:
+        key=json.load(signed)['value']
     request=Request(SERVER+'/field/review?after='+str(round(time.time()*1000)-7*86400000),
                     headers={'Authorization':'Bearer '+key,'User-Agent':'SENDA/0.6'})
     with urlopen(request,timeout=25) as stream:
