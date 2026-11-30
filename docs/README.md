@@ -1,5 +1,6 @@
 # Documentación pública de SENDA
 
+- [Ficha técnica y pruebas de SENDA 0.8.1 (beta)](versiones/0.8.1.md)
 - [Ficha técnica y pruebas de 0.8 (beta)](versiones/0.8.md)
 - [Cartografía y auditoría de 0.8](cartografia/0.8/)
 - [Ficha técnica y pruebas de 0.7 (beta)](versiones/0.7.md)
