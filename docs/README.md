@@ -1,0 +1,6 @@
+# Documentación pública de SENDA
+
+- [Ficha técnica y pruebas de 0.7 (beta)](versiones/0.7.md)
+- [Cartografía, descarga y licencia](cartografia/datos/)
+- [Resumen de auditoría vial](cartografia/resumen-0.7.json)
+- [Registro de cambios](../CHANGELOG.md)

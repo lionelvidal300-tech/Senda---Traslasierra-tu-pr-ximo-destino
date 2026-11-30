@@ -1,15 +1,19 @@
-# SENDA
+# SENDA · Guía de Traslasierra
 
-Guía turística de Traslasierra, Córdoba. Este repositorio publica **cartografía, avisos y aportes revisados**. La APK y la vista previa se actualizan en el sitio privado de SENDA.
+SENDA reúne lugares, calles, senderos y ríos del valle de Traslasierra, Córdoba. La versión actual de la etapa reiniciada es **0.7 (beta)** para Android 6 o posterior.
+
+[Descargar APK 0.7](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases/download/0.7-beta/SENDA-0.7-beta.apk) · [Ver la publicación y los datos](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases/tag/0.7-beta)
 
 | Recurso | Ubicación |
 | --- | --- |
-| Versión actual y pruebas | [SENDA 0.7 (beta)](docs/versiones/0.7.md) |
+| Instalación, descargas y verificación | [Descargas](descargas/) |
+| Cambios y pruebas | [Registro de cambios](CHANGELOG.md) · [Ficha técnica 0.7](docs/versiones/0.7.md) |
+| Capturas públicas | [Imágenes](imagenes/) |
 | Auditoría vial por identificador OSM | [Resumen](docs/cartografia/resumen-0.7.json) · [Registro de tramos](docs/cartografia/tramos-0.7.csv.gz) |
-| Base vectorial de la versión 0.7 | [Geometrías](docs/cartografia/datos/cartografia.json.gz) · [Grafo de rutas](docs/cartografia/datos/rutas.json.gz) |
-| Mapas y avisos públicos | [Rama mapas-offline](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/tree/mapas-offline) |
-| Aportes de la comunidad | [Revisión de aportes](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/actions/workflows/senda-aportes.yml) · [Asuntos pendientes](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/issues?q=is%3Aissue+is%3Aopen+label%3Asenda-aporte) |
-| Lanzamientos anteriores | [Historial de releases](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases) |
+| Base vectorial de 0.7 | [Geometrías y grafo](docs/cartografia/datos/) |
+| Mapas offline y avisos | [Catálogo e índices](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/tree/mapas-offline) |
+| Aportes de caminos | [Asuntos abiertos](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/issues?q=is%3Aissue+is%3Aopen+label%3Asenda-aporte) · [Flujo de revisión](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/actions/workflows/senda-aportes.yml) |
+| Publicaciones de la etapa anterior | [Historial de releases](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases) |
 
 ## Datos y licencias
 
