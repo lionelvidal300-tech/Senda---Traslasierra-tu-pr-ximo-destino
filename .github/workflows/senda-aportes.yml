@@ -1,0 +1,33 @@
+name: SENDA · Aportes de caminos
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: 'Número del aporte. Vacío importa la bandeja nueva.'
+        required: false
+        type: string
+      decision:
+        description: 'Qué hacer con el aporte indicado'
+        type: choice
+        options: [importar, publicar, descartar]
+        default: importar
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: senda-aportes
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Importar o revisar aportes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SENDA_MAP_QUEUE: ${{ secrets.SENDA_MAP_QUEUE }}
+          ISSUE_NUMBER: ${{ inputs.issue }}
+          DECISION: ${{ inputs.decision }}
+        run: python3 tools/senda_aportes.py

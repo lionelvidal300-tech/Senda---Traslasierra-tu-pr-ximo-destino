@@ -1,0 +1,90 @@
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+from urllib.request import Request, urlopen
+
+ROOT = os.environ['GITHUB_REPOSITORY']
+TAG = 'senda-aporte'
+SERVER = 'https://senda-grupos.espacio-de-t-4170.chatgpt.site'
+TYPES = {'blocked':'Camino cortado', 'missing':'Camino faltante', 'incorrect':'Cartografía por corregir'}
+
+
+def command(*args, **opts):
+    return subprocess.run(args, check=True, text=True, capture_output=True, **opts).stdout
+
+
+def gh(*args, **opts):
+    return command('gh', *args, **opts)
+
+
+def reviewed(issue, decision):
+    if not issue.isdigit():
+        raise ValueError('Elegí un número de aporte válido.')
+    item = json.loads(gh('issue','view',issue,'--repo',ROOT,'--json','body,labels,state'))
+    if item['state'] != 'OPEN' or TAG not in {x['name'] for x in item['labels']}:
+        raise ValueError('El número corresponde a otro asunto o ya fue revisado.')
+    contents = re.search(r'<!-- senda-data\n(.*?)\n-->', item['body'], flags=re.S)
+    if not contents:
+        raise ValueError('Faltan los datos geográficos del aporte.')
+    source = json.loads(contents.group(1))
+    if not re.fullmatch('[a-f0-9]{32}', source['id']) or source['kind'] not in TYPES:
+        raise ValueError('El aporte no tiene el formato conocido.')
+    if decision == 'publicar':
+        branch = 'mapas-offline'
+        command('git','fetch','origin',branch)
+        command('git','checkout','--detach','FETCH_HEAD')
+        target = Path('avisos/caminos.json')
+        target.parent.mkdir(parents=True,exist_ok=True)
+        now = round(time.time()*1000)
+        data = json.loads(target.read_text()) if target.exists() else {'schema':1,'paths':[]}
+        points = source['points']
+        if not 1<=len(points)<=175 or any(len(p)!=2 or not -32.42<=p[0]<=-31.31 or not -65.78<=p[1]<=-64.59 for p in points):
+            raise ValueError('Coordenadas fuera de la región.')
+        data['paths'] = [p for p in data['paths'] if p['id']!=source['id'] and p.get('expires',now+1)>now]
+        data['paths'].append({k:source[k] for k in ('id','kind','points')})
+        if source['kind']=='blocked':
+            data['paths'][-1]['expires']=now+7*24*3600*1000
+        target.write_text(json.dumps(data,separators=(',',':'),ensure_ascii=False)+'\n')
+        command('git','config','user.name','github-actions[bot]')
+        command('git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com')
+        command('git','add',str(target))
+        command('git','commit','-m','Publicar aporte vial aprobado #'+issue)
+        command('git','pull','--rebase','origin',branch)
+        command('git','push','origin','HEAD:'+branch)
+    gh('issue','close',issue,'--repo',ROOT)
+    print('Revisión procesada',issue,decision)
+
+
+def import_reports():
+    key=os.environ['SENDA_MAP_QUEUE']
+    request=Request(SERVER+'/field/review?after='+str(round(time.time()*1000)-7*86400000),
+                    headers={'Authorization':'Bearer '+key,'User-Agent':'SENDA/0.6'})
+    with urlopen(request,timeout=25) as stream:
+        reports=json.load(stream)['reports']
+    gh('label','create',TAG,'--repo',ROOT,'--force','--description','Aporte de cartografía para revisar', '--color','C5DE74')
+    all_issues=json.loads(gh('issue','list','--repo',ROOT,'--state','all','--label',TAG,'--limit','1000','--json','title'))
+    all_keys={x['title'].rsplit(' · ',1)[-1] for x in all_issues}
+    for item in reports:
+        if item['id'] in all_keys:
+            continue
+        # Never turn user-supplied prose into a mention or a command.
+        note=re.sub(r'[@<>`]', '', item['note']).strip()
+        geometry={'type':'Feature','geometry':{'type':'Point' if len(item['points'])==1 else 'LineString',
+         'coordinates':[[lon,lat] for lat,lon in item['points']]},'properties':{'kind':item['kind']}}
+        if len(item['points'])==1:
+            geometry['geometry']['coordinates']=geometry['geometry']['coordinates'][0]
+        data=json.dumps({k:item[k] for k in ('id','kind','points')},separators=(',',':'))
+        body='**Aporte pendiente de verificación**\n\n'+note+'\n\n'+'\x60\x60\x60geojson\n'+json.dumps(geometry)+'\n\x60\x60\x60\n\n<!-- senda-data\n'+data+'\n-->\n'
+        gh('issue','create','--repo',ROOT,'--label',TAG,'--title',TYPES[item['kind']]+' · '+item['id'],'--body-file','-',input=body)
+    print('Bandeja importada. La cartografía pública requiere revisión manual.')
+
+
+if __name__=='__main__':
+    decision=os.getenv('DECISION') or 'importar'
+    if decision == 'importar':
+        import_reports()
+    else:
+        reviewed(os.environ['ISSUE_NUMBER'],decision)
