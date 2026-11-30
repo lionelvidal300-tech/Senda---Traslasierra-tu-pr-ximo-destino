@@ -49,7 +49,7 @@ def load_alert(url):
         get = lambda tag: document.findtext(f"cap:{tag}", default="", namespaces=NS)
         if get("status") != "Actual" or get("scope") != "Public":
             return [], True
-        if not get("sender").lower().endswith(("@smn.gob.ar", "@www.smn.gob.ar")):
+        if not get("sender").lower().endswith(("@smn.gob.ar", "@www.smn.gob.ar", "@smn.gov.ar")):
             return [], False
         reference = [item.split(",")[1] for item in get("references").split() if item.count(",") >= 2]
         if get("msgType") == "Cancel":
