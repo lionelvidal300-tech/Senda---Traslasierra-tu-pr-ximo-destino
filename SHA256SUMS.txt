@@ -1,0 +1,4 @@
+9a42c9ad26bbccb3ff6504ed0680d5e03bdb5879fa079ee289cc5e9de2bb9f88  SENDA-0.7-beta.apk
+2c10135a00ed519f927250df596fe61df87a3ede4cfaf78354fe488a36f96aad  auditoria-vial-0.7.csv.gz
+4cd1cd18e450a84dfdfb5fc82bec72b1fb59485e279f4def2aa7c5e46d67155a  cartografia-0.7.json.gz
+a5cb0979c1dc231cf61487b1556f3bc791dd79a769cf69606273aad57287e33e  red-vial-0.7.json.gz
