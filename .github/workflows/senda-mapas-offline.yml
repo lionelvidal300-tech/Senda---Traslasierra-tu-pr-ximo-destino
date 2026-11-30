@@ -1,0 +1,29 @@
+name: Actualizar mapas offline de SENDA
+on:
+  schedule:
+    - cron: '31 8 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: senda-mapas-offline
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: mapas-offline
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Actualizar cartografía y catálogo
+        run: |
+          python -m pip install Pillow==11.3.0
+          python tools/actualizar.py
+      - name: Publicar componentes nuevos
+        run: |
+          git add manifest.json blobs
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='SENDA mapas' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Actualizar índice cartográfico offline'
+          git push origin HEAD:mapas-offline
