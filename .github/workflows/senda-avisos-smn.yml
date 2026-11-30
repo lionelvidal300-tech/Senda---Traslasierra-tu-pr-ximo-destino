@@ -1,0 +1,29 @@
+name: Actualizar avisos oficiales de SENDA
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '12,42 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: senda-avisos-smn
+  cancel-in-progress: false
+jobs:
+  recopilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: mapas-offline
+      - name: Recopilar alertas CAP y avisos de corto plazo
+        run: python3 tools/collect_smn.py avisos/smn.json
+      - name: Publicar el índice
+        run: |
+          if git diff --quiet -- avisos/smn.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add avisos/smn.json
+          git commit -m 'Actualizar avisos oficiales del SMN'
+          git pull --rebase origin mapas-offline
+          git push origin HEAD:mapas-offline
