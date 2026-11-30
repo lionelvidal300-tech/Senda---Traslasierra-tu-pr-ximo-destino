@@ -1,16 +1,16 @@
 # SENDA · Guía de Traslasierra
 
-SENDA reúne lugares, calles, senderos y ríos del valle de Traslasierra, Córdoba. La versión actual de la etapa reiniciada es **0.7 (beta)** para Android 6 o posterior.
+SENDA reúne lugares, calles, senderos y ríos del valle de Traslasierra, Córdoba. La versión actual de la etapa reiniciada es **0.8 (beta)** para Android 6 o posterior.
 
-[Descargar APK 0.7](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases/download/0.7-beta/SENDA-0.7-beta.apk) · [Última versión y archivos de datos](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases/latest)
+[Descargar APK 0.8](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases/download/0.8-beta/SENDA-0.8-beta.apk) · [Última versión y archivos de datos](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/releases/latest)
 
 | Recurso | Ubicación |
 | --- | --- |
 | Instalación, descargas y verificación | [Descargas](descargas/) |
-| Cambios y pruebas | [Registro de cambios](CHANGELOG.md) · [Ficha técnica 0.7](docs/versiones/0.7.md) |
+| Cambios y pruebas | [Registro de cambios](CHANGELOG.md) · [Ficha técnica 0.8](docs/versiones/0.8.md) |
 | Capturas públicas | [Imágenes](imagenes/) |
-| Auditoría vial por identificador OSM | [Resumen](docs/cartografia/resumen-0.7.json) · [Registro de tramos](docs/cartografia/tramos-0.7.csv.gz) |
-| Base vectorial de 0.7 | [Geometrías y grafo](docs/cartografia/datos/) |
+| Auditoría vial por identificador OSM | [Resumen](docs/cartografia/0.8/resumen-0.8.json) · [Registro de tramos](docs/cartografia/0.8/tramos-0.8.csv.gz) |
+| Base vectorial de 0.8 | [Geometrías y grafo](docs/cartografia/0.8/) |
 | Mapas offline y avisos | [Catálogo e índices](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/tree/mapas-offline) |
 | Aportes de caminos | [Asuntos abiertos](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/issues?q=is%3Aissue+is%3Aopen+label%3Asenda-aporte) · [Flujo de revisión](https://github.com/lionelvidal300-tech/Senda---Traslasierra-tu-pr-ximo-destino/actions/workflows/senda-aportes.yml) |
 

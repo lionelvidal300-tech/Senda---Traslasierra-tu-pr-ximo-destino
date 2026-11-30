@@ -45,3 +45,9 @@ rgb-=np.exp(-contour*contour/21)[:,:,None]*4
 target=Path(__file__).resolve().parent.parent/'shared/assets/relieve-hd.webp'
 Image.fromarray(np.uint8(np.clip(rgb,0,255))).save(target,'WEBP',quality=82,method=5)
 print(target,target.stat().st_size)
+
+# Small signed-metre grid used on-device for indicative elevation and slope.
+width,height=260,248
+xs,ys=np.meshgrid((x(np.linspace(west,east,width))-left)*256,(mercator(np.linspace(north,south,height))-top)*256)
+grid=map_coordinates(matrix,(ys,xs),order=1)
+target.with_name('elevacion.bin').write_bytes(np.rint(grid).astype('>i2').tobytes())

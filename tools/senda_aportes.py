@@ -1,4 +1,5 @@
 import base64
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -12,6 +13,7 @@ ROOT = os.environ['GITHUB_REPOSITORY']
 TAG = 'senda-aporte'
 SERVER = 'https://senda-grupos.espacio-de-t-4170.chatgpt.site'
 TYPES = {'blocked':'Camino cortado', 'missing':'Camino faltante', 'incorrect':'Cartografía por corregir'}
+ORIGINS = {'usuario':'Usuario', 'relevamiento propio':'Relevamiento propio', 'corrección automática':'Corrección automática'}
 
 
 def command(*args, **opts):
@@ -46,7 +48,12 @@ def reviewed(issue, decision):
         if not 1<=len(points)<=175 or any(len(p)!=2 or not -32.42<=p[0]<=-31.31 or not -65.78<=p[1]<=-64.59 for p in points):
             raise ValueError('Coordenadas fuera de la región.')
         data['paths'] = [p for p in data['paths'] if p['id']!=source['id'] and p.get('expires',now+1)>now]
-        data['paths'].append({k:source[k] for k in ('id','kind','points')})
+        origin=source.get('origen','usuario')
+        if origin not in ORIGINS:
+            raise ValueError('El origen no corresponde a un valor admitido.')
+        checked=datetime.fromtimestamp(now/1000,tz=timezone.utc).isoformat(timespec='seconds')
+        data['paths'].append({**{k:source[k] for k in ('id','kind','points')},
+                              'origen':origin,'fecha_verificacion':checked})
         if source['kind']=='blocked':
             data['paths'][-1]['expires']=now+7*24*3600*1000
         target.write_text(json.dumps(data,separators=(',',':'),ensure_ascii=False)+'\n')
@@ -56,6 +63,8 @@ def reviewed(issue, decision):
         command('git','commit','-m','Publicar aporte vial aprobado #'+issue)
         command('git','pull','--rebase','origin',branch)
         command('git','push','origin','HEAD:'+branch)
+        gh('issue','comment',issue,'--repo',ROOT,'--body-file','-',
+           input=f'Publicado. **Origen** {ORIGINS[origin]} · **Verificación** {checked}.')
     gh('issue','close',issue,'--repo',ROOT)
     print('Revisión procesada',issue,decision)
 
@@ -66,7 +75,7 @@ def import_reports():
     with urlopen(oidc,timeout=15) as signed:
         key=json.load(signed)['value']
     request=Request(SERVER+'/field/review?after='+str(round(time.time()*1000)-7*86400000),
-                    headers={'Authorization':'Bearer '+key,'User-Agent':'SENDA/0.6'})
+                    headers={'Authorization':'Bearer '+key,'User-Agent':'SENDA/0.8'})
     try:
         with urlopen(request,timeout=25) as stream:
             reports=json.load(stream)['reports']
@@ -88,8 +97,12 @@ def import_reports():
          'coordinates':[[lon,lat] for lat,lon in item['points']]},'properties':{'kind':item['kind']}}
         if len(item['points'])==1:
             geometry['geometry']['coordinates']=geometry['geometry']['coordinates'][0]
-        data=json.dumps({k:item[k] for k in ('id','kind','points')},separators=(',',':'))
-        body='**Aporte pendiente de verificación**\n\n'+note+'\n\n'+'\x60\x60\x60geojson\n'+json.dumps(geometry)+'\n\x60\x60\x60\n\n<!-- senda-data\n'+data+'\n-->\n'
+        origin=item.get('origen','usuario')
+        if origin not in ORIGINS:
+            origin='usuario'
+        created=datetime.fromtimestamp(item['created']/1000,tz=timezone.utc).isoformat(timespec='seconds')
+        data=json.dumps({**{k:item[k] for k in ('id','kind','points')},'origen':origin},separators=(',',':'),ensure_ascii=False)
+        body=f'**Aporte pendiente de verificación**\n\n**Origen** {ORIGINS[origin]} · **Fecha de registro** {created}\n\n'+note+'\n\n'+'\x60\x60\x60geojson\n'+json.dumps(geometry)+'\n\x60\x60\x60\n\n<!-- senda-data\n'+data+'\n-->\n'
         gh('issue','create','--repo',ROOT,'--label',TAG,'--title',TYPES[item['kind']]+' · '+item['id'],'--body-file','-',input=body)
     print('Bandeja importada. La cartografía pública requiere revisión manual.')
 

@@ -149,6 +149,7 @@ def run(source, output, audit, stamp, ign):
     nodes={}
     blocked={}
     labels=[]
+    safe=[]
     for node in osmium.FileProcessor(source,osmium.osm.NODE):
         if not node.location.valid():
             continue
@@ -161,6 +162,11 @@ def run(source, output, audit, stamp, ign):
         name=t.get('name','')
         if inside(p) and place in PLACES and name and PLACES[place]>0:
             labels.append([name,PLACES[place],*p])
+        amenity=t.get('amenity','')
+        tourism=t.get('tourism','')
+        if inside(p) and (amenity in ('police','fire_station','hospital') or tourism=='alpine_hut' or t.get('emergency','')=='mountain_rescue'):
+            kind=amenity if amenity in ('police','fire_station','hospital') else 'alpine_hut' if tourism=='alpine_hut' else 'mountain_rescue'
+            safe.append([name[:120],kind,*p])
         if t.get('barrier','') in ('gate','lift_gate','bollard','block','jersey_barrier','cycle_barrier','fence'):
             flag=WALK|BIKE if t.get('barrier') in ('bollard','block','jersey_barrier') else ALL
             if t.get('locked','')=='yes':
@@ -224,7 +230,7 @@ def run(source, output, audit, stamp, ign):
         building=t.get('building','')
         name=(t.get('name','') or t.get('ref',''))[:100]
         water_area=nature=='water' or river=='riverbank' or uses=='reservoir'
-        green=nature in ('wood','scrub') or uses in ('forest','grass','meadow','recreation_ground') or leisure in ('park','garden','nature_reserve')
+        green=nature in ('wood','scrub','grassland') or uses in ('forest','grass','meadow','recreation_ground') or leisure in ('park','garden','nature_reserve')
         urban=uses in ('residential','commercial','retail','industrial')
         if not(hw in ROAD or river in WATER or water_area or green or urban or building):
             continue
@@ -290,7 +296,8 @@ def run(source, output, audit, stamp, ign):
                 # Detailed buildings are retained around the towns usually navigated at street zoom.
                 is_local=any(-65.31 <= p[0]/1e6 <= -64.89 and -32.15 <= p[1]/1e6 <= -31.59 for p in points)
                 if green or urban or is_local:
-                    land.append([0 if green else 1 if urban else 2,*flat(points)])
+                    cover=11 if nature=='scrub' else 12 if nature=='grassland' or uses in ('grass','meadow','recreation_ground') else 0
+                    land.append([cover if green else 1 if urban else 2,*flat(points)])
     restrictions=[]
     for via,src,dst,only,mask in valid_restrictions:
         if via in vertex_ids and src in ways_in_graph and dst in ways_in_graph:
@@ -298,25 +305,26 @@ def run(source, output, audit, stamp, ign):
             n_turn+=1
     if len(roads)<5000 or len(edges)<30000:
         raise RuntimeError('El recorte tiene muy pocos datos para una distribución')
-    geometry={'schema':1,'date':stamp,'box':BOX,'names':names,'roads':roads,'water':waters,'land':land,'labels':labels}
+    geometry={'schema':1,'date':stamp,'box':BOX,'names':names,'roads':roads,'water':waters,'land':land,'labels':labels,'rescue':safe,
+              'audit':sorted({r[0] for r in provenance if r[8]=='revisar_ign'})}
     dump(output/'cartografia.json',geometry)
     dump(output/'rutas.json',{'nodes':graph_nodes,'names':names,'edges':edges,'turns':restrictions,'date':stamp})
-    with gzip.open(audit/'tramos-0.7.csv.gz','wt',encoding='utf-8',newline='') as handle:
+    with gzip.open(audit/'tramos-0.8.csv.gz','wt',encoding='utf-8',newline='') as handle:
         w=csv.writer(handle)
-        w.writerow(['osm_way','nombre','highway','metros','segmentos','segmentos_en_grafo','nodos_fuera_del_recorte','mediana_distancia_a_ign_m','observacion'])
-        w.writerows(provenance)
+        w.writerow(['osm_way','nombre','highway','metros','segmentos','segmentos_en_grafo','nodos_fuera_del_recorte','mediana_distancia_a_ign_m','observacion','estado'])
+        w.writerows([*r,'desvio' if r[8]=='revisar_ign' else 'ok' if isinstance(r[7],int) else 'pendiente_terreno'] for r in provenance)
     summary={
         'fecha_snapshot_osm':stamp,'bbox_lon_lat':BOX,'vias_osm_distintas':len({r[0] for r in provenance}),
         'partes_viales_auditadas':len(provenance),'segmentos_geometricos':sum(r[4] for r in provenance),
         'conexiones_en_grafo':len(edges),'nodos_en_grafo':len(graph_nodes),'giros_osm_por_nodo':n_turn,
         'relaciones_de_giro_no_aplicadas':other_turn,'partes_hidrograficas':len(waters),
-        'superficies':len(land), 'localidades_rotuladas':len(labels),
+        'superficies':len(land),'referencias_de_asistencia':len(safe), 'localidades_rotuladas':len(labels),
         'partes_viales_cruzadas_con_ign':sum(isinstance(r[7],int) for r in provenance),
         'distancia_ign_mayor_95_m':sum(r[8]=='revisar_ign' for r in provenance),
         'segmentos_colapsados_ignorados':stats['duplicates'],
         'validacion':'Automática sobre fuentes cartográficas. El estado del camino requiere verificación en terreno.'
     }
-    dump(audit/'resumen-0.7.json',summary)
+    dump(audit/'resumen-0.8.json',summary)
     print(json.dumps(summary,ensure_ascii=False,indent=2))
 
 
