@@ -1,9 +1,11 @@
+import base64
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
 import time
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 ROOT = os.environ['GITHUB_REPOSITORY']
@@ -65,8 +67,15 @@ def import_reports():
         key=json.load(signed)['value']
     request=Request(SERVER+'/field/review?after='+str(round(time.time()*1000)-7*86400000),
                     headers={'Authorization':'Bearer '+key,'User-Agent':'SENDA/0.6'})
-    with urlopen(request,timeout=25) as stream:
-        reports=json.load(stream)['reports']
+    try:
+        with urlopen(request,timeout=25) as stream:
+            reports=json.load(stream)['reports']
+    except HTTPError as error:
+        payload=key.split('.')[1]
+        claims=json.loads(base64.urlsafe_b64decode(payload+'='*(-len(payload)%4)))
+        print('Identidad del workflow:', {k:claims.get(k) for k in ('iss','aud','sub','repository','ref','workflow_ref')})
+        print('Respuesta de la bandeja:', error.read(500).decode(errors='replace'))
+        raise
     gh('label','create',TAG,'--repo',ROOT,'--force','--description','Aporte de cartografía para revisar', '--color','C5DE74')
     all_issues=json.loads(gh('issue','list','--repo',ROOT,'--state','all','--label',TAG,'--limit','1000','--json','title'))
     all_keys={x['title'].rsplit(' · ',1)[-1] for x in all_issues}
